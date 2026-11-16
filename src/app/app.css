@@ -1,0 +1,22 @@
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 10px 7%;
+  background: #111111;
+  color: #ffffff;
+}
+
+.logo {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border: 2px solid #c8102e;
+  border-radius: 50%;
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 1.5rem;
+}

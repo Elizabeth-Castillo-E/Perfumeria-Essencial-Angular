@@ -1,0 +1,31 @@
+<main class="container py-4">
+  <a routerLink="/" class="btn btn-outline-dark mb-4">Volver al catálogo</a>
+
+  <article *ngIf="producto$ | async as producto; else sinProducto" class="card">
+    <div class="row g-0 align-items-center">
+      <div class="col-md-5">
+        <img class="img-fluid rounded" [src]="producto.imagen" [alt]="producto.nombre" />
+      </div>
+
+      <div class="col-md-7">
+        <div class="card-body">
+          <p class="text-body-secondary mb-1">{{ producto.categoria }}</p>
+          <h2 class="card-title">{{ producto.nombre }}</h2>
+
+          <p *ngIf="producto.descuento > 0" class="mb-2">
+            <del>{{ pesos.format(producto.precio) }}</del>
+            <span class="badge text-bg-danger ms-2">-{{ producto.descuento }}%</span>
+          </p>
+
+          <p class="fs-4 fw-bold mb-0">
+            {{ pesos.format(precioFinal(producto.precio, producto.descuento)) }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <ng-template #sinProducto>
+    <p>No encontramos ese perfume.</p>
+  </ng-template>
+</main>
