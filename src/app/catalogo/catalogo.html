@@ -26,7 +26,11 @@
 
 
         <div class="card-body">
-          <h3 class="h5 card-title">{{ producto.nombre }}</h3>
+          <h3 class="h5 card-title">
+            <a [routerLink]="['/producto', producto.id]">
+              {{ producto.nombre }}
+            </a>
+          </h3>
 
           <div *ngIf="producto.descuento > 0" class="mb-2">
             <del class="text-muted">{{ pesos.format(producto.precio) }}</del>
