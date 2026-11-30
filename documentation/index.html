@@ -1,0 +1,368 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>perfumeria-essencial documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+	   <link rel="stylesheet" href="./styles/style.css">
+        <link rel="stylesheet" href="./styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="./" class="navbar-brand">perfumeria-essencial documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content readme">
+                   <div class="content-data">
+
+
+<p>Perfumería Essencial Angular</p>
+<p>Aplicación FrontEnd de una perfumería desarrollada con Angular 21, TypeScript y Bootstrap. Incluye catálogo, cuentas de clientes y administradores, perfiles, carrito, inventario y compras simuladas.</p>
+<p>La aplicación JavaScript original se utilizó como referencia para migrar sus funcionalidades. La carpeta de este proyecto Angular puede ubicarse en la ruta elegida del equipo donde se instale.</p>
+<h2>Tecnologías</h2>
+<ul>
+<li>Angular 21 y TypeScript.</li>
+<li>Bootstrap y cuadrícula de 12 columnas.</li>
+<li>Angular Router para navegación y detalle por ID.</li>
+<li>Reactive Forms para formularios y validaciones.</li>
+<li>Jasmine y Karma para pruebas unitarias.</li>
+<li>JSDoc para comentarios del código.</li>
+<li>Compodoc para generar documentación técnica.</li>
+<li>Git y Trello para registrar y organizar el trabajo.</li>
+</ul>
+<h2>Trasladar el proyecto a otro equipo</h2>
+<p>Preparar el código mediante un archivo ZIP o descargar el repositorio Git correspondiente a esta versión.</p>
+<p>El proyecto debe contener, como mínimo, los siguientes elementos.</p>
+<ul>
+<li>Carpeta <code>src</code>.</li>
+<li>Carpeta <code>public</code>.</li>
+<li>Archivos <code>package.json</code> y <code>package-lock.json</code>.</li>
+<li>Archivo <code>angular.json</code>.</li>
+<li>Archivos <code>tsconfig.json</code>, <code>tsconfig.app.json</code> y <code>tsconfig.spec.json</code>.</li>
+<li>Este README.</li>
+</ul>
+<p>Agregar <code>documentation</code> cuando su generación y revisión estén completas. Conservar también las configuraciones adicionales que tenga el proyecto.</p>
+<p>Para preparar el ZIP, excluir <code>node_modules</code>, <code>.angular</code>, <code>dist</code> y <code>.git</code>. Estos archivos de dependencias y construcción se regeneran durante la preparación y ejecución. Si se utiliza Git, clonar el repositorio conserva su historial.</p>
+<h2>Preparar el equipo de destino</h2>
+<ol>
+<li>Instalar Node.js 24, que incluye npm.</li>
+<li>Instalar o abrir Visual Studio Code.</li>
+<li>Disponer de Google Chrome para ejecutar las pruebas configuradas con Karma.</li>
+<li>Instalar Git si se utilizará el repositorio para descargar o actualizar el código.</li>
+<li>Extraer el ZIP en una carpeta elegida o clonar el repositorio.</li>
+<li>En VS Code, usar Archivo → Abrir carpeta y elegir la carpeta donde se encuentre <code>package.json</code>.</li>
+<li>Abrir Terminal → Nueva terminal.</li>
+</ol>
+<p>Comprobar Node y npm en Windows.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">node -v
+npm.cmd -v</code></pre></div><p>La versión de Node debe comenzar con <code>v24.</code>. Si la terminal estaba abierta durante la instalación, volver a abrir VS Code para que reconozca las herramientas.</p>
+<h2>Instalar dependencias y ejecutar</h2>
+<p>Desde la terminal de la carpeta que contiene <code>package.json</code>, ejecutar los comandos por separado.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm.cmd ci
+npm.cmd start</code></pre></div><p><code>npm.cmd ci</code> instala las versiones registradas en <code>package-lock.json</code> y necesita acceso al registro de paquetes. La primera instalación puede tardar varios minutos.</p>
+<p>Abrir la dirección que indique esa terminal al finalizar la compilación. El puerto puede variar si está ocupado. Dejar la terminal abierta mientras se utiliza la aplicación y detenerla con Ctrl + C.</p>
+<p>En macOS y Linux, utilizar <code>npm</code> en lugar de <code>npm.cmd</code>.</p>
+<h2>Datos al cambiar de equipo</h2>
+<p>El código y los recursos viajan con el proyecto. Los datos creados mediante la aplicación pertenecen al almacenamiento del navegador del equipo y al origen donde se ejecuta.</p>
+<p>En un navegador con almacenamiento vacío, la aplicación dispone de las cuentas de demostración y carga los productos iniciales. Las cuentas adicionales, cambios de perfil, productos editados, existencias modificadas, carritos y pedidos del equipo anterior requieren una exportación e importación específica para conservarlos.</p>
+<p>Copiar el ZIP o clonar Git transporta los archivos del proyecto. Para trasladar también los datos locales, se debe planificar su exportación desde el navegador de origen y su importación en el navegador de destino.</p>
+<p>Cambiar el navegador, el dominio o el puerto también puede producir un almacenamiento independiente. Para una demostración reproducible en otro equipo, utilizar las cuentas de prueba indicadas a continuación.</p>
+<h2>Cuentas de demostración</h2>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Usuario</th><th>Contraseña ficticia</th><th>Rol</th></tr>
+</thead>
+<tbody>
+<tr><td>admin</td><td>Admin123!</td><td>ADMINISTRADOR</td></tr>
+<tr><td>cliente</td><td>Cliente123!</td><td>CLIENTE</td></tr>
+</tbody>
+</table>
+<p>El registro público crea cuentas de cliente. El administrador puede crear cuentas de ambos roles conservando su sesión.</p>
+<h2>Funcionalidades</h2>
+<h3>Acceso público</h3>
+<ul>
+<li>Catálogo con buscador y filtro de categorías.</li>
+<li>Detalle reutilizable según el ID del perfume.</li>
+<li>Registro de usuarios e inicio de sesión.</li>
+<li>Solicitud simulada de recuperación de contraseña.</li>
+</ul>
+<h3>Cliente</h3>
+<ul>
+<li>Modificación de perfil.</li>
+<li>Agregar productos al carrito y modificar cantidades.</li>
+<li>Quitar productos y consultar descuentos y total.</li>
+<li>Elegir sucursal y confirmar una compra simulada.</li>
+<li>Consultar el historial propio y el detalle de cada pedido.</li>
+</ul>
+<h3>Administrador</h3>
+<ul>
+<li>Crear, editar y eliminar productos.</li>
+<li>Gestionar imágenes y existencias por sucursal.</li>
+<li>Crear clientes y administradores.</li>
+<li>Editar nombre y correo de los perfiles.</li>
+<li>Consultar las compras generales y filtrarlas por cliente.</li>
+</ul>
+<h2>Formularios y validaciones</h2>
+<p>Los formularios utilizan Reactive Forms. El registro comprueba campos obligatorios, formato de correo, RUT, usuario único, edad mínima de 13 años y contraseñas coincidentes. La dirección de despacho es opcional.</p>
+<p>La contraseña debe tener entre 6 y 18 caracteres, incluir una mayúscula, un número y un carácter especial, y evitar espacios.</p>
+<p>Los formularios incluyen acciones para enviar o guardar y limpiar sus campos. Los productos requieren precio entero positivo, descuento entre 0 y 100 y existencias enteras desde cero. La carga de imágenes admite JPG, PNG y WebP de hasta 300 KB.</p>
+<h2>Datos de la simulación</h2>
+<p>Los servicios gestionan información local del navegador. La recuperación confirma una solicitud simulada. La compra registra un pedido y descuenta el stock de la sucursal seleccionada.</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Almacenamiento</th><th>Información</th></tr>
+</thead>
+<tbody>
+<tr><td>localStorage</td><td>Cuentas ficticias, perfiles, catálogo, stock, carrito y pedidos.</td></tr>
+<tr><td>sessionStorage</td><td>Identidad y rol de la sesión activa.</td></tr>
+</tbody>
+</table>
+<p>El almacenamiento pertenece al navegador y al origen desde el que se abre la aplicación. Las cuentas de demostración se definen en <code>AuthService</code>. Los 12 perfumes iniciales se encuentran en <code>src/app/productos.ts</code>.</p>
+<p>Los tres primeros perfumes tienen existencias iniciales definidas en el servicio. Los restantes comienzan con stock cero y datos administrativos que deben completarse desde el panel.</p>
+<p>Cada pedido conserva los precios, cantidades y datos disponibles al confirmar la compra. Los campos ausentes en pedidos antiguos se presentan como <code>No registrado</code>.</p>
+<h2>Organización del proyecto</h2>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Ubicación</th><th>Responsabilidad</th></tr>
+</thead>
+<tbody>
+<tr><td>src/app/app.ts y app.html</td><td>Cabecera compartida y menú según la sesión.</td></tr>
+<tr><td>src/app/app.routes.ts</td><td>Rutas de las pantallas.</td></tr>
+<tr><td>Carpetas de componentes</td><td>Presentación, formularios e interacción.</td></tr>
+<tr><td>src/app/models</td><td>Modelos de usuarios, productos y pedidos.</td></tr>
+<tr><td>src/app/services</td><td>Cuentas, catálogo, carrito y compras.</td></tr>
+<tr><td>src/app/utils</td><td>Cálculo de precios y almacenamiento compartido.</td></tr>
+<tr><td>public/img</td><td>Imágenes iniciales del proyecto.</td></tr>
+</tbody>
+</table>
+<h2>Construcción</h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm.cmd run build</code></pre></div><p>La salida se genera dentro de <code>dist</code>. Revisar los errores y advertencias que indique la terminal.</p>
+<h2>Pruebas unitarias con Jasmine y Karma</h2>
+<p>El archivo <code>src/app/registro/registro.spec.ts</code> contiene cuatro pruebas de comportamiento.</p>
+<ol>
+<li>Detectar un correo electrónico incorrecto.</li>
+<li>Comprobar que Limpiar vacía los campos y borra el mensaje.</li>
+<li>Bloquear el registro cuando las contraseñas son diferentes.</li>
+<li>Bloquear el registro antes de cumplir 13 años y permitirlo al cumplirlos.</li>
+</ol>
+<p>Ejecutar esas cuatro pruebas.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm.cmd test -- --include=&quot;src/app/registro/registro.spec.ts&quot; --watch=false</code></pre></div><p>Ejecutar el conjunto completo de pruebas del proyecto.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm.cmd test -- --watch=false</code></pre></div><p>Los archivos de pruebas utilizan TestBed y expectativas de Jasmine. El registro emplea un servicio simulado para controlar el resultado del alta. El caso de edad fija la fecha del reloj para mantener resultados repetibles. Comprobar la aprobación mediante la salida real de Karma.</p>
+<h2>Documentación con Compodoc</h2>
+<p>Compodoc está declarado como dependencia de desarrollo. La generación y revisión de la documentación están pendientes.</p>
+<p>Los comentarios JSDoc describen la responsabilidad de las clases, métodos y funciones. Las etiquetas <code>@param</code> y <code>@return</code> explican parámetros y resultados cuando corresponden.</p>
+<p>Desde la raíz del proyecto Angular, generar la documentación con la configuración existente de la aplicación.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm.cmd exec -- compodoc -p tsconfig.app.json -n &quot;Perfumería Essencial Angular&quot; -d documentation</code></pre></div><p>Abrir un servidor para consultar la carpeta generada.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm.cmd exec -- compodoc -s -d documentation</code></pre></div><p>Consultar la dirección que muestre la terminal de Compodoc. Ese servidor presenta la documentación técnica del proyecto. La aplicación se ejecuta mediante <code>npm.cmd start</code> en su propia terminal.</p>
+<p>Revisar las fichas de componentes, servicios, modelos, rutas y funciones. Volver a generar la documentación después de modificar el código o sus comentarios. Actualizar el estado de este apartado cuando se complete su generación y revisión.</p>
+<h2>Comprobación manual</h2>
+<ul>
+<li>Probar catálogo, filtros y detalle por ID.</li>
+<li>Revisar la interfaz en móvil, tableta y escritorio.</li>
+<li>Probar datos válidos e inválidos en los formularios.</li>
+<li>Comprobar ingreso, cierre de sesión y privilegios de ambos roles.</li>
+<li>Modificar perfiles y comprobar persistencia.</li>
+<li>Cambiar cantidades, comprar con stock y consultar el historial propio.</li>
+<li>Gestionar productos y usuarios desde administración.</li>
+<li>Consultar compras generales y aplicar el filtro por cliente.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 0;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'readme';
+            var COMPODOC_CURRENT_PAGE_URL = 'index.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="./js/libs/custom-elements.min.js"></script>
+       <script src="./js/libs/lit-html.js"></script>
+
+       <script src="./js/menu-wc.js" defer></script>
+
+       <script src="./js/libs/bootstrap-native.js"></script>
+
+       <script src="./js/libs/es6-shim.min.js"></script>
+       <script src="./js/libs/EventDispatcher.js"></script>
+       <script src="./js/libs/promise.min.js"></script>
+
+       <script src="./js/compodoc.js"></script>
+
+       <script src="./js/tabs.js"></script>
+       <script src="./js/menu.js"></script>
+       <script src="./js/libs/clipboard.min.js"></script>
+       <script src="./js/libs/prism.js"></script>
+       <script src="./js/sourceCode.js"></script>
+          <script src="./js/search/search.js"></script>
+          <script src="./js/search/lunr.min.js"></script>
+          <script src="./js/search/search-lunr.js"></script>
+          <script src="./js/search/search_index.js"></script>
+       <script src="./js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,666 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>perfumeria-essencial documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">perfumeria-essencial documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  LineaCarrito</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/services/compras.service.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Datos calculados para mostrar una fila del carrito.</p>
+
+            </p>
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#cantidad" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">cantidad</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#id" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">id</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#producto" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">producto</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#subtotal" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">subtotal</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="cantidad"></a>
+                                <span class="name "><b>cantidad</b>
+                                    <a href="#cantidad">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>cantidad:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/compras.service.ts:12</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="id"></a>
+                                <span class="name "><b>id</b>
+                                    <a href="#id">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/services/compras.service.ts:11</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="producto"></a>
+                                <span class="name "><b>producto</b>
+                                    <a href="#producto">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>producto:         <code><a href="../interfaces/Producto.html" target="_self" >Producto | undefined</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../interfaces/Producto.html" target="_self" >Producto | undefined</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/services/compras.service.ts:13</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="subtotal"></a>
+                                <span class="name "><b>subtotal</b>
+                                    <a href="#subtotal">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>subtotal:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/services/compras.service.ts:14</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, inject } from &#x27;@angular/core&#x27;;
+import { DetallePedido, ItemCarrito, Pedido } from &#x27;../models/pedido&#x27;;
+import { Producto, Sucursal } from &#x27;../models/producto&#x27;;
+import { Resultado } from &#x27;../models/usuario&#x27;;
+import { guardarCambios, leerLista } from &#x27;../utils/almacenamiento&#x27;;
+import { AuthService } from &#x27;./auth.service&#x27;;
+import { ProductosService } from &#x27;./productos.service&#x27;;
+
+/** Datos calculados para mostrar una fila del carrito. */
+export interface LineaCarrito {
+  id: number;
+  cantidad: number;
+  producto: Producto | undefined;
+  subtotal: number;
+}
+
+/** Mantiene el carrito compartido del navegador y las compras simuladas. */
+@Injectable({ providedIn: &#x27;root&#x27; })
+export class ComprasService {
+  private readonly auth &#x3D; inject(AuthService);
+  private readonly productos &#x3D; inject(ProductosService);
+  private readonly claveCarrito &#x3D; &#x27;essencial_carrito&#x27;;
+  private readonly clavePedidos &#x3D; &#x27;essencial_pedidos&#x27;;
+
+ /**
+ * Lee cantidades positivas enteras y agrupa IDs repetidos en datos antiguos.
+ *
+ * @return Líneas válidas del carrito con los IDs repetidos agrupados.
+ */
+  obtenerCarrito(): ItemCarrito[] {
+    if (this.auth.sesion()?.rol !&#x3D;&#x3D; &#x27;CLIENTE&#x27;) return [];
+    const guardado &#x3D; leerLista&lt;ItemCarrito&gt;(this.claveCarrito);
+    const agrupado &#x3D; new Map&lt;number, number&gt;();
+    for (const item of guardado) {
+      if (!item || !Number.isInteger(item.id) || !Number.isSafeInteger(item.cantidad) || item.cantidad &lt;&#x3D; 0) {
+        throw new Error(&#x27;El carrito guardado contiene una cantidad o un producto inválido.&#x27;);
+      }
+      const cantidad &#x3D; (agrupado.get(item.id) ?? 0) + item.cantidad;
+      if (!Number.isSafeInteger(cantidad)) throw new Error(&#x27;La cantidad del carrito es demasiado grande.&#x27;);
+      agrupado.set(item.id, cantidad);
+    }
+    return [...agrupado].map(([id, cantidad]) &#x3D;&gt; ({ id, cantidad }));
+  }
+
+  /**
+ * Añade una unidad. La disponibilidad se comprueba al seleccionar sucursal y comprar.
+ *
+ * @param id ID del producto a agregar.
+ * @return Resultado del proceso de agregado.
+ */
+  agregarProducto(id: number): Resultado {
+    if (this.auth.sesion()?.rol !&#x3D;&#x3D; &#x27;CLIENTE&#x27;) {
+      return { ok: false, mensaje: &#x27;Ingresa como cliente para agregar productos.&#x27; };
+    }
+    if (!this.productos.buscarProducto(id)) return { ok: false, mensaje: &#x27;Producto no encontrado.&#x27; };
+    const carrito &#x3D; this.obtenerCarrito();
+    const item &#x3D; carrito.find((linea) &#x3D;&gt; linea.id &#x3D;&#x3D;&#x3D; id);
+    if (item) {
+      if (!Number.isSafeInteger(item.cantidad + 1)) return { ok: false, mensaje: &#x27;Cantidad demasiado grande.&#x27; };
+      item.cantidad++;
+    } else carrito.push({ id, cantidad: 1 });
+    guardarCambios([{ clave: this.claveCarrito, valor: carrito }]);
+    return { ok: true, mensaje: &#x27;Producto agregado al carrito.&#x27; };
+  }
+
+  /**
+ * Actualiza una línea existente y conserva el carrito si la cantidad es inválida.
+ * La disponibilidad por sucursal se comprueba al confirmar la compra.
+ *
+ * @param id Identificador del producto seleccionado.
+ * @param cantidad Número entero de unidades solicitado.
+ * @return Resultado de cambiar una cantidad existente.
+ */
+  actualizarCantidad(id: number, cantidad: number): Resultado {
+    if (this.auth.sesion()?.rol !&#x3D;&#x3D; &#x27;CLIENTE&#x27;) {
+      return { ok: false, mensaje: &#x27;Ingresa como cliente para modificar el carrito.&#x27; };
+    }
+    if (!Number.isSafeInteger(cantidad) || cantidad &lt; 1) {
+      return { ok: false, mensaje: &#x27;La cantidad debe ser un número entero mayor o igual a 1.&#x27; };
+    }
+    const carrito &#x3D; this.obtenerCarrito();
+    const item &#x3D; carrito.find((linea) &#x3D;&gt; linea.id &#x3D;&#x3D;&#x3D; id);
+    if (!item || !this.productos.buscarProducto(id)) {
+      return { ok: false, mensaje: &#x27;El producto ya no está disponible. Puedes quitarlo del carrito.&#x27; };
+    }
+    item.cantidad &#x3D; cantidad;
+    guardarCambios([{ clave: this.claveCarrito, valor: carrito }]);
+    return { ok: true, mensaje: &#x27;Cantidad actualizada.&#x27; };
+  }
+
+  /**
+ * Quita todas las unidades de la línea seleccionada.
+ *
+ * @param id Identificador del producto a quitar.
+ */
+  quitarProducto(id: number): void {
+    if (this.auth.sesion()?.rol !&#x3D;&#x3D; &#x27;CLIENTE&#x27;) return;
+    guardarCambios([{ clave: this.claveCarrito, valor: this.obtenerCarrito().filter((item) &#x3D;&gt; item.id !&#x3D;&#x3D; id) }]);
+  }
+
+  /**
+ * Relaciona IDs con precios actuales; mantiene visibles los productos eliminados.
+ *
+ * @return Líneas del carrito con los productos relacionados.
+ */
+  obtenerLineas(): LineaCarrito[] {
+    const catalogo &#x3D; this.productos.obtenerProductos();
+    return this.obtenerCarrito().map((item) &#x3D;&gt; {
+      const producto &#x3D; catalogo.find((actual) &#x3D;&gt; actual.id &#x3D;&#x3D;&#x3D; item.id);
+      return {
+        ...item, producto,
+        subtotal: producto ? this.productos.precioFinal(producto) * item.cantidad : 0,
+      };
+    });
+  }
+
+/**
+ * Entrega importes para el resumen del carrito.
+ *
+ * @return Importes originales, descuento y total del carrito.
+ */
+  obtenerResumen(): { original: number; descuento: number; total: number } {
+    const lineas &#x3D; this.obtenerLineas();
+    const original &#x3D; lineas.reduce((suma, item) &#x3D;&gt; suma + (item.producto?.precio ?? 0) * item.cantidad, 0);
+    const total &#x3D; lineas.reduce((suma, item) &#x3D;&gt; suma + item.subtotal, 0);
+    return { original, descuento: original - total, total };
+  }
+
+  /**
+ * Devuelve compras propias al cliente y todas las compras al administrador.
+ *
+ * @return Lista de pedidos correspondientes al usuario o todos los pedidos.
+ */
+  obtenerPedidos(): Pedido[] {
+    const sesion &#x3D; this.auth.sesion();
+    if (!sesion) return [];
+    return leerLista&lt;Pedido&gt;(this.clavePedidos)
+      .filter((pedido) &#x3D;&gt; sesion.rol &#x3D;&#x3D;&#x3D; &#x27;ADMINISTRADOR&#x27; || pedido.usuario &#x3D;&#x3D;&#x3D; sesion.usuario)
+      .sort((a, b) &#x3D;&gt; Date.parse(b.fecha) - Date.parse(a.fecha));
+  }
+
+  /**
+ * Valida todo el carrito antes de guardar stock, pedido y carrito vacío.
+ * Usa los precios actuales y conserva copias históricas en el pedido.
+ * Las escrituras se recuperan si falla una operación local.
+ *
+ * @param sucursal Sucursal donde se comprobarán y descontarán las existencias.
+ * @return Resultado de comprobar stock y registrar la compra simulada.
+ *
+ * @usageNotes
+ * Seleccionar una sucursal antes de confirmar. El stock se valida para esa sucursal.
+ */
+  confirmarCompra(sucursal: Sucursal): Resultado {
+    const sesion &#x3D; this.auth.sesion();
+    if (sesion?.rol !&#x3D;&#x3D; &#x27;CLIENTE&#x27;) return { ok: false, mensaje: &#x27;Ingresa como cliente para comprar.&#x27; };
+    if (![&#x27;chillan&#x27;, &#x27;concepcion&#x27;, &#x27;santiago&#x27;].includes(sucursal)) {
+      return { ok: false, mensaje: &#x27;Selecciona una sucursal válida.&#x27; };
+    }
+    const carrito &#x3D; this.obtenerCarrito();
+    if (carrito.length &#x3D;&#x3D;&#x3D; 0) return { ok: false, mensaje: &#x27;El carrito está vacío.&#x27; };
+
+    const catalogo &#x3D; this.productos.obtenerProductos();
+    const detalles: DetallePedido[] &#x3D; [];
+    for (const item of carrito) {
+      const producto &#x3D; catalogo.find((actual) &#x3D;&gt; actual.id &#x3D;&#x3D;&#x3D; item.id);
+      if (!producto || !Number.isInteger(producto.stock[sucursal]) || producto.stock[sucursal] &lt; item.cantidad) {
+        return { ok: false, mensaje: &#x27;Hay un producto eliminado o sin stock suficiente en esa sucursal.&#x27; };
+      }
+      const precioUnitario &#x3D; this.productos.precioFinal(producto);
+      if (!Number.isFinite(precioUnitario) || precioUnitario &lt; 0) {
+        return { ok: false, mensaje: &#x27;Un producto tiene un precio inválido.&#x27; };
+      }
+      detalles.push({
+        id: producto.id, nombre: producto.nombre, codigo: producto.codigo,
+        cantidad: item.cantidad, precioOriginal: producto.precio,
+        descuento: producto.descuento, precioUnitario,
+        subtotal: precioUnitario * item.cantidad,
+      });
+      producto.stock[sucursal] -&#x3D; item.cantidad;
+    }
+
+    const pedidos &#x3D; leerLista&lt;Pedido&gt;(this.clavePedidos);
+    const pedido: Pedido &#x3D; {
+      id: Math.max(Date.now(), ...pedidos.map((item) &#x3D;&gt; item.id + 1)),
+      usuario: sesion.usuario, nombreCliente: sesion.nombre, emailCliente: sesion.email,
+      fecha: new Date().toISOString(), sucursal,
+      total: detalles.reduce((suma, item) &#x3D;&gt; suma + (item.subtotal ?? 0), 0),
+      productos: detalles,
+    };
+    guardarCambios([
+      { clave: &#x27;essencial_productos&#x27;, valor: catalogo },
+      { clave: this.clavePedidos, valor: [...pedidos, pedido] },
+      { clave: this.claveCarrito, valor: [] },
+    ]);
+    return { ok: true, mensaje: &#x27;Pago simulado exitosamente. Compra registrada.&#x27; };
+  }
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'LineaCarrito.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

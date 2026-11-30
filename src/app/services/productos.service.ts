@@ -13,36 +13,28 @@ export class ProductosService {
   private readonly clave = 'essencial_productos';
 
  /**
- * Completa los campos que faltaban en el catálogo de Semana 4.
- * Solo los tres primeros productos tienen stock inicial definido en datos.js.
- * Para los restantes, el administrador deberá ingresar código, descripción y stock.
- *
- * @param item Producto guardado que se adapta al modelo del catálogo.
- * @return Producto con categorías y campos compatibles con la versión Angular.
- */
+   * Completa los campos ausentes de un producto con el catálogo inicial compartido.
+   * @param item Producto recuperado del almacenamiento local.
+   * @return Producto adaptado al modelo de la aplicación.
+   */
   private completarProducto(item: Partial<Producto> & { id: number }): Producto {
-    const originales: Record<number, { codigo: string; descripcion: string; stock: Record<Sucursal, number> }> = {
-      1: { codigo: 'FEM-001', descripcion: 'Fragancia floral y frutal, fresca y delicada.', stock: { chillan: 10, concepcion: 5, santiago: 8 } },
-      2: { codigo: 'FEM-002', descripcion: 'Fragancia femenina con notas florales y frutales.', stock: { chillan: 4, concepcion: 3, santiago: 6 } },
-      3: { codigo: 'FEM-003', descripcion: 'Fragancia floral y frutal, suave y elegante.', stock: { chillan: 6, concepcion: 2, santiago: 4 } },
-    };
+    const inicial = productosIniciales.find((producto) => producto.id === item.id);
     const categorias: Record<string, string> = {
       femeninos: 'Femeninos', masculinos: 'Masculinos', unisex: 'Unisex', packs: 'Sets',
     };
-    const original = originales[item.id];
     return {
       id: item.id,
-      codigo: item.codigo ?? original?.codigo ?? '',
+      codigo: item.codigo ?? inicial?.codigo ?? '',
       nombre: item.nombre ?? '',
       categoria: categorias[item.categoria ?? ''] ?? item.categoria ?? '',
-      descripcion: item.descripcion ?? original?.descripcion ?? '',
+      descripcion: item.descripcion ?? inicial?.descripcion ?? '',
       precio: item.precio ?? 0,
       descuento: item.descuento ?? 0,
       imagen: item.imagen ?? '',
       stock: {
-        chillan: item.stock?.chillan ?? original?.stock.chillan ?? 0,
-        concepcion: item.stock?.concepcion ?? original?.stock.concepcion ?? 0,
-        santiago: item.stock?.santiago ?? original?.stock.santiago ?? 0,
+        chillan: item.stock?.chillan ?? inicial?.stock.chillan ?? 0,
+        concepcion: item.stock?.concepcion ?? inicial?.stock.concepcion ?? 0,
+        santiago: item.stock?.santiago ?? inicial?.stock.santiago ?? 0,
       },
     };
   }
