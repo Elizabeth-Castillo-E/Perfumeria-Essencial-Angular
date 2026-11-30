@@ -26,7 +26,7 @@
           class="text-danger small mt-1"
           *ngIf="formulario.controls.rut.touched && formulario.controls.rut.invalid"
         >
-          Ingresa tu RUT.
+          Ingresa un RUT válido con su dígito verificador.
         </p>
       </div>
 
@@ -65,7 +65,7 @@
           class="text-danger small mt-1"
           *ngIf="formulario.controls.nombreUsuario.touched && formulario.controls.nombreUsuario.invalid"
         >
-          Ingresa un nombre de usuario.
+          Usa de 3 a 20 letras, números o guion bajo.
         </p>
       </div>
 
@@ -83,7 +83,7 @@
           class="text-danger small mt-1"
           *ngIf="formulario.controls.nombre.touched && formulario.controls.nombre.invalid"
         >
-          Ingresa tu nombre.
+          Ingresa un nombre de 2 a 50 caracteres, con letras y espacios.
         </p>
       </div>
 
@@ -101,7 +101,7 @@
           class="text-danger small mt-1"
           *ngIf="formulario.controls.apellido.touched && formulario.controls.apellido.invalid"
         >
-          Ingresa tu apellido.
+          Ingresa un apellido de 2 a 50 caracteres, con letras y espacios.
         </p>
       </div>
 
@@ -147,7 +147,7 @@
           aria-describedby="ayudaPassword errorPassword"
         />
         <p id="ayudaPassword" class="form-text">
-          Usa entre 6 y 18 caracteres, al menos una mayúscula y un número.
+          Usa entre 6 y 18 caracteres, con una mayúscula, un número y un carácter especial, sin espacios.
         </p>
         <p
           id="errorPassword"
@@ -192,7 +192,13 @@
       <button type="reset" class="btn btn-outline-secondary">Limpiar</button>
     </div>
 
-    <p *ngIf="mensaje" class="alert alert-success mt-4" role="status">
+    <p
+      *ngIf="mensaje"
+      class="alert mt-4"
+      [class.alert-success]="exito"
+      [class.alert-danger]="!exito"
+      [attr.role]="exito ? 'status' : 'alert'"
+    >
       {{ mensaje }}
     </p>
   </form>

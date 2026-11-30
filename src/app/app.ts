@@ -1,11 +1,23 @@
-import { Component, signal } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { NgIf } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { AuthService } from './services/auth.service';
+/**
+ * Componente raíz que presenta la cabecera, la sesión y las vistas del router.
+ */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,RouterLink],
+  imports: [NgIf, RouterOutlet, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('perfumeria-essencial');
+  readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  /** Finaliza la sesión local y vuelve al catálogo. */
+  cerrarSesion(): void {
+    this.auth.cerrarSesion();
+    void this.router.navigateByUrl('/');
+  }
 }

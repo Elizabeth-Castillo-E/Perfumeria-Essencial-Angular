@@ -6,7 +6,7 @@
       <input id="busqueda" class="form-control" type="search" [(ngModel)]="busqueda" />
     </div>
 
-    <div class="col-12 col-md-4">
+    <div class="col-12 col-md-6 col-lg-4">
       <label class="form-label" for="categoria">Categoría</label>
       <select id="categoria" class="form-select" [(ngModel)]="categoria">
         <option value="">Todas</option>
@@ -17,6 +17,16 @@
 
   <p *ngIf="productosFiltrados.length === 0">No encontramos perfumes con esos filtros.</p>
 
+
+  <p *ngIf="mensaje" class="alert mt-3" [class.alert-success]="exito"
+    [class.alert-danger]="!exito" [attr.role]="exito ? 'status' : 'alert'">
+    {{ mensaje }}
+    <a *ngIf="exito" routerLink="/carrito" class="alert-link ms-2">Ver carrito</a>
+  </p>
+
+  <p *ngIf="!auth.sesion()">
+    <a routerLink="/login">Inicia sesión como cliente para agregar productos al carrito.</a>
+  </p>
   <div class="row g-3">
     <div class="col-12 col-md-4" *ngFor="let producto of productosFiltrados">
       <article class="card h-100">
@@ -40,6 +50,12 @@
           <p class="fw-bold mb-0">
             {{ pesos.format(precioFinal(producto.precio, producto.descuento)) }}
           </p>
+
+          <button *ngIf="auth.sesion()?.rol === 'CLIENTE'" type="button"
+            class="btn btn-danger mt-3" (click)="agregar(producto.id)"
+            [attr.aria-label]="'Agregar ' + producto.nombre + ' al carrito'">
+            Agregar al carrito
+          </button>
         </div>
       </article>
     </div>

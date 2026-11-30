@@ -1,3 +1,6 @@
+/**
+ * Catálogo inicial de 12 perfumes. ProductosService lo utiliza si todavía no hay catálogo guardado.
+ */
 export const productos = [
     {
       id: 1,

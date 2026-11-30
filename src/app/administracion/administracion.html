@@ -1,0 +1,196 @@
+<main class="container py-4" *ngIf="auth.sesion()?.rol === 'ADMINISTRADOR'">
+  <a routerLink="/" class="btn btn-outline-dark mb-3">Volver al catálogo</a>
+  <h2>Administración</h2>
+  <p *ngIf="errorGeneral" class="alert alert-danger" role="alert">{{ errorGeneral }}</p>
+
+  <section class="panel card my-4" aria-labelledby="tituloProductos">
+    <div class="card-body p-4">
+      <h3 id="tituloProductos" class="h4">Productos y existencias</h3>
+      <div class="table-responsive my-3">
+        <table class="table align-middle">
+          <caption class="visually-hidden">Catálogo y existencias por sucursal</caption>
+          <thead><tr>
+            <th scope="col">Producto</th><th scope="col">Precio original</th>
+            <th scope="col">Chillán</th><th scope="col">Concepción</th>
+            <th scope="col">Santiago</th><th scope="col">Acciones</th>
+          </tr></thead>
+          <tbody><tr *ngFor="let producto of productos">
+            <td>{{ producto.nombre }}</td><td>{{ importe(producto.precio) }}</td>
+            <td>{{ producto.stock.chillan }}</td><td>{{ producto.stock.concepcion }}</td>
+            <td>{{ producto.stock.santiago }}</td>
+            <td><div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-dark btn-sm" (click)="editarProducto(producto)"
+                [attr.aria-label]="'Editar ' + producto.nombre">Editar</button>
+              <button type="button" class="btn btn-outline-danger btn-sm" (click)="eliminarProducto(producto)"
+                [attr.aria-label]="'Eliminar ' + producto.nombre">Eliminar</button>
+            </div></td>
+          </tr></tbody>
+        </table>
+      </div>
+      <button type="button" class="btn btn-outline-dark mb-3" (click)="nuevoProducto()">Nuevo producto</button>
+      <h4 class="h5">{{ formProducto.controls.id.value === 0 ? 'Crear producto' : 'Editar producto' }}</h4>
+
+      <form [formGroup]="formProducto" (ngSubmit)="guardarProducto()" novalidate>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="codigoProducto" class="form-label">Código</label>
+            <input id="codigoProducto" class="form-control" formControlName="codigo" maxlength="30" aria-describedby="errorCodigo" />
+            <p id="errorCodigo" class="error-campo" *ngIf="formProducto.controls.codigo.touched && formProducto.controls.codigo.invalid">Ingresa un código de hasta 30 caracteres.</p>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="nombreProducto" class="form-label">Nombre</label>
+            <input id="nombreProducto" class="form-control" formControlName="nombre" maxlength="150" aria-describedby="errorNombreProducto" />
+            <p id="errorNombreProducto" class="error-campo" *ngIf="formProducto.controls.nombre.touched && formProducto.controls.nombre.invalid">Ingresa un nombre de hasta 150 caracteres.</p>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="categoriaProducto" class="form-label">Categoría</label>
+            <select id="categoriaProducto" class="form-select" formControlName="categoria" aria-describedby="errorCategoria">
+              <option value="">Selecciona una categoría</option>
+              <option *ngFor="let categoria of categorias" [value]="categoria">{{ categoria }}</option>
+            </select>
+            <p id="errorCategoria" class="error-campo" *ngIf="formProducto.controls.categoria.touched && formProducto.controls.categoria.invalid">Selecciona una categoría.</p>
+          </div>
+          <div class="col-12">
+            <label for="descripcionProducto" class="form-label">Descripción</label>
+            <textarea id="descripcionProducto" class="form-control" formControlName="descripcion" rows="3" maxlength="1000" aria-describedby="errorDescripcion"></textarea>
+            <p id="errorDescripcion" class="error-campo" *ngIf="formProducto.controls.descripcion.touched && formProducto.controls.descripcion.invalid">Ingresa una descripción de hasta 1000 caracteres.</p>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="precioProducto" class="form-label">Precio original en pesos</label>
+            <input id="precioProducto" type="number" class="form-control" formControlName="precio" min="1" step="1" aria-describedby="errorPrecio" />
+            <p id="errorPrecio" class="error-campo" *ngIf="formProducto.controls.precio.touched && formProducto.controls.precio.invalid">Ingresa un precio entero mayor que cero.</p>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="descuentoProducto" class="form-label">Descuento (%)</label>
+            <input id="descuentoProducto" type="number" class="form-control" formControlName="descuento" min="0" max="100" step="any" aria-describedby="errorDescuento" />
+            <p id="errorDescuento" class="error-campo" *ngIf="formProducto.controls.descuento.touched && formProducto.controls.descuento.invalid">Ingresa un porcentaje entre 0 y 100.</p>
+          </div>
+          <div class="col-12">
+            <label for="imagenProducto" class="form-label">Imagen JPG, PNG o WebP, hasta 300 KB</label>
+            <input #archivoImagen id="imagenProducto" type="file" class="form-control" accept="image/jpeg,image/png,image/webp"
+              (change)="seleccionarImagen($event)" aria-describedby="errorArchivo errorImagenRequerida" />
+            <p class="form-text">Al editar puedes conservar la imagen actual.</p>
+            <p *ngIf="cargandoImagen" role="status">Leyendo imagen…</p>
+            <p id="errorArchivo" class="error-campo" *ngIf="errorImagen">{{ errorImagen }}</p>
+            <p id="errorImagenRequerida" class="error-campo" *ngIf="formProducto.controls.imagen.touched && formProducto.controls.imagen.invalid">Selecciona una imagen para el producto.</p>
+            <img *ngIf="formProducto.controls.imagen.value" class="vista-previa mt-3"
+              [src]="formProducto.controls.imagen.value" alt="Vista previa de la imagen del producto" />
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="stockChillan" class="form-label">Stock Chillán</label>
+            <input id="stockChillan" type="number" class="form-control" formControlName="chillan" min="0" step="1" aria-describedby="errorStockChillan" />
+            <p id="errorStockChillan" class="error-campo" *ngIf="formProducto.controls.chillan.touched && formProducto.controls.chillan.invalid">Ingresa unidades enteras desde cero.</p>
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="stockConcepcion" class="form-label">Stock Concepción</label>
+            <input id="stockConcepcion" type="number" class="form-control" formControlName="concepcion" min="0" step="1" aria-describedby="errorStockConcepcion" />
+            <p id="errorStockConcepcion" class="error-campo" *ngIf="formProducto.controls.concepcion.touched && formProducto.controls.concepcion.invalid">Ingresa unidades enteras desde cero.</p>
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="stockSantiago" class="form-label">Stock Santiago</label>
+            <input id="stockSantiago" type="number" class="form-control" formControlName="santiago" min="0" step="1" aria-describedby="errorStockSantiago" />
+            <p id="errorStockSantiago" class="error-campo" *ngIf="formProducto.controls.santiago.touched && formProducto.controls.santiago.invalid">Ingresa unidades enteras desde cero.</p>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button type="submit" class="btn btn-danger" [disabled]="cargandoImagen">Guardar producto</button>
+          <button type="button" class="btn btn-outline-secondary" (click)="nuevoProducto()">Limpiar</button>
+        </div>
+      </form>
+      <p *ngIf="mensajeProducto" class="alert mt-3" [class.alert-success]="productoGuardado"
+        [class.alert-danger]="!productoGuardado" [attr.role]="productoGuardado ? 'status' : 'alert'">{{ mensajeProducto }}</p>
+    </div>
+  </section>
+
+  <section class="panel card my-4" aria-labelledby="tituloUsuarios">
+    <div class="card-body p-4">
+      <h3 id="tituloUsuarios" class="h4">Clientes y usuarios</h3>
+      <button type="button" class="btn btn-danger my-3" (click)="nuevoUsuario()">Crear usuario</button>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <caption class="visually-hidden">Cuentas de la simulación</caption>
+          <thead><tr><th scope="col">Usuario</th><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Rol</th><th scope="col">Acciones</th></tr></thead>
+          <tbody><tr *ngFor="let usuario of usuarios">
+            <td>{{ usuario.usuario }}</td><td>{{ usuario.nombre }}</td><td>{{ usuario.email }}</td><td>{{ usuario.rol }}</td>
+            <td><button type="button" class="btn btn-outline-dark btn-sm" (click)="editarUsuario(usuario)"
+              [attr.aria-label]="'Editar perfil de ' + usuario.usuario">Editar perfil</button></td>
+          </tr></tbody>
+        </table>
+      </div>
+      <form *ngIf="mostrarUsuario" [formGroup]="formUsuario" (ngSubmit)="guardarUsuario()" class="editor-usuario mt-3" novalidate>
+        <h4 class="h5">{{ editandoUsuario ? 'Editar perfil de usuario' : 'Crear cuenta' }}</h4>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="cuentaAdmin" class="form-label">Nombre de usuario</label>
+            <input id="cuentaAdmin" class="form-control" formControlName="usuario" autocomplete="off" aria-describedby="errorCuentaAdmin" />
+            <p id="errorCuentaAdmin" class="error-campo" *ngIf="formUsuario.controls.usuario.touched && formUsuario.controls.usuario.invalid">Usa de 3 a 20 letras, números o guion bajo.</p>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="rolAdmin" class="form-label">Rol</label>
+            <select id="rolAdmin" class="form-select" formControlName="rol">
+              <option value="CLIENTE">Cliente</option><option value="ADMINISTRADOR">Administrador</option>
+            </select>
+          </div>
+          <div class="col-12" *ngIf="!editandoUsuario">
+            <label for="passwordAdmin" class="form-label">Contraseña</label>
+            <input id="passwordAdmin" type="password" class="form-control" formControlName="password" autocomplete="new-password" aria-describedby="ayudaClaveAdmin errorClaveAdmin" />
+            <p id="ayudaClaveAdmin" class="form-text">De 6 a 18 caracteres, con mayúscula, número y carácter especial, sin espacios.</p>
+            <p id="errorClaveAdmin" class="error-campo" *ngIf="formUsuario.controls.password.touched && formUsuario.controls.password.invalid">La contraseña debe cumplir los requisitos indicados.</p>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="nombreAdmin" class="form-label">Nombre</label>
+            <input id="nombreAdmin" class="form-control" formControlName="nombre" aria-describedby="errorNombreAdmin" />
+            <p id="errorNombreAdmin" class="error-campo" *ngIf="formUsuario.controls.nombre.touched && formUsuario.controls.nombre.invalid">Usa de 2 a 50 caracteres, con letras y espacios.</p>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="correoAdmin" class="form-label">Correo</label>
+            <input id="correoAdmin" type="email" class="form-control" formControlName="email" aria-describedby="errorCorreoAdmin" />
+            <p id="errorCorreoAdmin" class="error-campo" *ngIf="formUsuario.controls.email.touched && formUsuario.controls.email.invalid">Ingresa un correo válido.</p>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button type="submit" class="btn btn-danger">{{ editandoUsuario ? 'Guardar perfil' : 'Crear cuenta' }}</button>
+          <button type="button" class="btn btn-outline-secondary" (click)="limpiarUsuario()">Limpiar</button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancelarUsuario()">Cancelar</button>
+        </div>
+      </form>
+      <p *ngIf="mensajeUsuario" class="alert mt-3" [class.alert-success]="usuarioGuardado"
+        [class.alert-danger]="!usuarioGuardado" [attr.role]="usuarioGuardado ? 'status' : 'alert'">{{ mensajeUsuario }}</p>
+    </div>
+  </section>
+
+  <section class="panel card my-4" aria-labelledby="tituloCompras">
+    <div class="card-body p-4">
+      <h3 id="tituloCompras" class="h4">Compras de clientes</h3>
+      <div class="row g-3 align-items-end my-2">
+        <div class="col-12 col-md-8">
+          <label for="filtroCliente" class="form-label">Filtrar por cliente</label>
+          <select id="filtroCliente" class="form-select" [formControl]="filtroCliente">
+            <option value="">Todos los clientes</option>
+            <option *ngFor="let usuario of compradores" [value]="usuario">{{ usuario }}</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-4"><button type="button" class="btn btn-outline-danger" (click)="actualizar()">Actualizar datos</button></div>
+      </div>
+      <p>{{ pedidosFiltrados.length }} pedidos · Total de ventas: {{ importe(totalVentas) }}</p>
+      <p *ngIf="pedidosFiltrados.length === 0">No hay compras para esta selección.</p>
+      <article *ngFor="let pedido of pedidosFiltrados" class="pedido border rounded p-3 my-3">
+        <h4 class="h5">Pedido {{ pedido.id }} · {{ pedido.usuario }}</h4>
+        <p>{{ fecha(pedido.fecha) }} · {{ sucursales[pedido.sucursal] || 'Sucursal no registrada' }}</p>
+        <p>Cliente: {{ pedido.nombreCliente || 'No registrado' }} · Correo: {{ pedido.emailCliente || 'No registrado' }}</p>
+        <p class="fw-bold">Total: {{ importe(pedido.total) }}</p>
+        <details><summary>Ver productos de la compra</summary>
+          <div class="table-responsive mt-3"><table class="table align-middle">
+            <caption class="visually-hidden">Productos del pedido {{ pedido.id }}</caption>
+            <thead><tr><th scope="col">Producto</th><th scope="col">Código</th><th scope="col">Cantidad</th><th scope="col">Precio original</th><th scope="col">Descuento</th><th scope="col">Precio unitario final</th><th scope="col">Subtotal</th></tr></thead>
+            <tbody><tr *ngFor="let producto of pedido.productos">
+              <td>{{ producto.nombre }}</td><td>{{ producto.codigo || 'No registrado' }}</td><td>{{ producto.cantidad }}</td>
+              <td>{{ importe(producto.precioOriginal) }}</td><td>{{ producto.descuento == null ? 'No registrado' : producto.descuento + '%' }}</td>
+              <td>{{ importe(producto.precioUnitario) }}</td><td>{{ importe(producto.subtotal) }}</td>
+            </tr></tbody>
+          </table></div>
+        </details>
+      </article>
+    </div>
+  </section>
+</main>

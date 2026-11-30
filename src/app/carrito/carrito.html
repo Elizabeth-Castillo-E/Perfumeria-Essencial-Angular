@@ -1,0 +1,83 @@
+<main class="container py-4" *ngIf="auth.sesion()?.rol === 'CLIENTE'">
+  <a routerLink="/" class="btn btn-outline-dark mb-3">Volver al catálogo</a>
+  <h2>Mi carrito</h2>
+
+  <p *ngIf="mensaje" class="alert mt-3" [class.alert-success]="exito"
+    [class.alert-danger]="!exito" [attr.role]="exito ? 'status' : 'alert'">
+    {{ mensaje }}
+    <a *ngIf="exito && lineas.length === 0" routerLink="/compras" class="alert-link ms-2">Ver mis compras</a>
+  </p>
+
+  <p *ngIf="lineas.length === 0">Tu carrito está vacío.</p>
+
+  <ng-container *ngIf="lineas.length > 0">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <caption class="visually-hidden">Productos agregados al carrito</caption>
+        <thead>
+          <tr>
+            <th scope="col">Producto</th>
+            <th scope="col">Cantidad</th>
+            <th scope="col">Subtotal</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let linea of lineas">
+            <td>
+              <a *ngIf="linea.producto as producto; else eliminado" [routerLink]="['/producto', producto.id]">
+                {{ producto.nombre }}
+              </a>
+              <ng-template #eliminado>Producto {{ linea.id }} eliminado del catálogo</ng-template>
+            </td>
+            <td>
+              <div class="cantidad">
+                <button type="button" class="btn btn-outline-dark btn-sm"
+                  (click)="cambiarCantidad(linea.id, linea.cantidad - 1)"
+                  [disabled]="linea.cantidad <= 1 || !linea.producto"
+                  [attr.aria-label]="'Disminuir cantidad de ' + (linea.producto?.nombre || 'producto')">
+                  −
+                </button>
+                <span class="cantidad-valor">{{ linea.cantidad }}</span>
+                <button type="button" class="btn btn-outline-dark btn-sm"
+                  (click)="cambiarCantidad(linea.id, linea.cantidad + 1)"
+                  [disabled]="!linea.producto"
+                  [attr.aria-label]="'Aumentar cantidad de ' + (linea.producto?.nombre || 'producto')">
+                  +
+                </button>
+              </div>
+            </td>
+            <td>{{ linea.producto ? pesos.format(linea.subtotal) : 'No disponible' }}</td>
+            <td>
+              <button type="button" class="btn btn-outline-danger btn-sm" (click)="quitar(linea.id)"
+                [attr.aria-label]="'Quitar ' + (linea.producto?.nombre || 'producto ' + linea.id)">
+                Quitar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="resumen card p-4 mt-3" aria-label="Resumen de compra">
+      <p>Precio original: {{ pesos.format(resumen.original) }}</p>
+      <p>Descuento: {{ pesos.format(resumen.descuento) }}</p>
+      <p class="fs-4 fw-bold">Total: {{ pesos.format(resumen.total) }}</p>
+
+      <form [formGroup]="formulario" (ngSubmit)="confirmar()" novalidate>
+        <label for="sucursalCompra" class="form-label">Sucursal</label>
+        <select id="sucursalCompra" class="form-select" formControlName="sucursal" aria-describedby="errorSucursal">
+          <option value="">Selecciona una sucursal</option>
+          <option value="chillan">Chillán</option>
+          <option value="concepcion">Concepción</option>
+          <option value="santiago">Santiago</option>
+        </select>
+        <p id="errorSucursal" class="text-danger small mt-1"
+          *ngIf="formulario.controls.sucursal.touched && formulario.controls.sucursal.invalid">
+          Selecciona una sucursal para comprobar las existencias.
+        </p>
+        <button type="submit" class="btn btn-danger mt-3">Confirmar compra simulada</button>
+      </form>
+    </section>
+  </ng-container>
+</main>

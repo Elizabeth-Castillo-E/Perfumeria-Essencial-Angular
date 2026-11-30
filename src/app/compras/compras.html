@@ -1,0 +1,51 @@
+<main class="container py-4" *ngIf="auth.sesion()?.rol === 'CLIENTE'">
+  <a routerLink="/" class="btn btn-outline-dark mb-3">Volver al catálogo</a>
+  <h2>Mis compras</h2>
+
+  <p *ngIf="mensaje" class="alert alert-danger" role="alert">{{ mensaje }}</p>
+  <p *ngIf="!mensaje && pedidos.length === 0">Todavía no tienes compras registradas.</p>
+
+  <article *ngFor="let pedido of pedidos" class="card pedido mb-4">
+    <div class="card-body p-4">
+      <h3 class="h5">Pedido {{ pedido.id }}</h3>
+      <div class="row g-2 mb-3">
+        <div class="col-12 col-md-6"><strong>Fecha:</strong> {{ fecha(pedido.fecha) }}</div>
+        <div class="col-12 col-md-6"><strong>Sucursal:</strong> {{ sucursales[pedido.sucursal] || 'No registrada' }}</div>
+        <div class="col-12 col-md-6"><strong>Cliente:</strong> {{ pedido.nombreCliente || 'No registrado' }}</div>
+        <div class="col-12 col-md-6"><strong>Correo:</strong> {{ pedido.emailCliente || 'No registrado' }}</div>
+      </div>
+      <p class="fw-bold fs-5 total">Total: {{ importe(pedido.total) }}</p>
+
+      <details>
+        <summary>Ver productos de la compra</summary>
+        <div class="table-responsive mt-3">
+          <table class="table align-middle">
+            <caption class="visually-hidden">Productos del pedido {{ pedido.id }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Código</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Precio original</th>
+                <th scope="col">Descuento</th>
+                <th scope="col">Precio unitario final</th>
+                <th scope="col">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let producto of pedido.productos">
+                <td>{{ producto.nombre }}</td>
+                <td>{{ producto.codigo || 'No registrado' }}</td>
+                <td>{{ producto.cantidad }}</td>
+                <td>{{ importe(producto.precioOriginal) }}</td>
+                <td>{{ producto.descuento == null ? 'No registrado' : producto.descuento + '%' }}</td>
+                <td>{{ importe(producto.precioUnitario) }}</td>
+                <td>{{ importe(producto.subtotal) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </article>
+</main>

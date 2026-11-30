@@ -1,9 +1,57 @@
 <header class="cabecera">
-  <img class="logo" src="img/logo.png" alt="Logo de Perfumería Essencial" />
+  <a routerLink="/" aria-label="Ir al catálogo de Perfumería Essencial">
+    <img
+      class="logo"
+      src="img/logo.png"
+      alt="Logo de Perfumería Essencial"
+    />
+  </a>
+
   <h1>Perfumería Essencial</h1>
-  <a routerLink="/registro" class="btn btn-danger">
-  Registrarse
-</a>
+
+  <nav class="d-flex flex-wrap align-items-center gap-3"
+       aria-label="Menú principal">
+    <a routerLink="/" class="btn btn-outline-light">
+      Catálogo
+    </a>
+
+    <ng-container *ngIf="auth.sesion() as sesion; else visitante">
+    
+      <a routerLink="/perfil" class="btn btn-outline-light">Mi perfil</a>
+
+      <a *ngIf="sesion.rol === 'CLIENTE'" routerLink="/carrito" class="btn btn-outline-light">
+        Mi carrito
+      </a>
+      <a *ngIf="sesion.rol === 'CLIENTE'" routerLink="/compras" class="btn btn-outline-light">
+        Mis compras
+      </a>
+      <a *ngIf="sesion.rol === 'ADMINISTRADOR'" routerLink="/administracion" class="btn btn-outline-light">
+        Administración
+      </a>
+        <span>
+        {{ sesion.nombre }} 
+      </span>
+
+      
+      <button
+        type="button"
+        class="btn btn-danger"
+        (click)="cerrarSesion()"
+      >
+        Cerrar sesión
+      </button>
+    </ng-container>
+
+    <ng-template #visitante>
+      <a routerLink="/login" class="btn btn-outline-light">
+        Iniciar sesión
+      </a>
+
+      <a routerLink="/registro" class="btn btn-danger">
+        Registrarse
+      </a>
+    </ng-template>
+  </nav>
 </header>
 
 <router-outlet />

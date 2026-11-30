@@ -1,6 +1,12 @@
 <main class="container py-4">
   <a routerLink="/" class="btn btn-outline-dark mb-4">Volver al catálogo</a>
 
+
+  <p *ngIf="mensaje" class="alert mt-3" [class.alert-success]="exito"
+    [class.alert-danger]="!exito" [attr.role]="exito ? 'status' : 'alert'">
+    {{ mensaje }}
+    <a *ngIf="exito" routerLink="/carrito" class="alert-link ms-2">Ver carrito</a>
+  </p>
   <article *ngIf="producto$ | async as producto; else sinProducto" class="card">
     <div class="row g-0 align-items-center">
       <div class="col-md-5">
@@ -11,6 +17,7 @@
         <div class="card-body">
           <p class="text-body-secondary mb-1">{{ producto.categoria }}</p>
           <h2 class="card-title">{{ producto.nombre }}</h2>
+          <p *ngIf="producto.descripcion">{{ producto.descripcion }}</p>
 
           <p *ngIf="producto.descuento > 0" class="mb-2">
             <del>{{ pesos.format(producto.precio) }}</del>
@@ -19,6 +26,16 @@
 
           <p class="fs-4 fw-bold mb-0">
             {{ pesos.format(precioFinal(producto.precio, producto.descuento)) }}
+          </p>
+
+          <button *ngIf="auth.sesion()?.rol === 'CLIENTE'" type="button"
+            class="btn btn-danger mt-3" (click)="agregar(producto.id)"
+            [attr.aria-label]="'Agregar ' + producto.nombre + ' al carrito'">
+            Agregar al carrito
+          </button>
+
+          <p *ngIf="!auth.sesion()" class="mt-3">
+            <a routerLink="/login">Inicia sesión como cliente para agregar este perfume.</a>
           </p>
         </div>
       </div>

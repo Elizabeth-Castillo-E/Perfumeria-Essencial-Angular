@@ -1,0 +1,10 @@
+.perfil {
+  max-width: 760px;
+  margin: 1rem auto;
+  border-radius: 16px;
+}
+
+.form-control:focus {
+  border-color: #c8102e;
+  box-shadow: 0 0 0 0.2rem rgb(200 16 46 / 15%);
+}
